@@ -28,6 +28,9 @@
 
 #include "os_dsi_panel_props.h"
 
+#undef NV_SUPPORTS_PLATFORM_DEVICE
+#define NV_SUPPORTS_PLATFORM_DEVICE 0
+
 int bl_name_len;
 
 static u32 *dsi_read_prop_array

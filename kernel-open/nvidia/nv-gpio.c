@@ -28,6 +28,9 @@
 
 #include "os_gpio.h"
 
+#undef NV_SUPPORTS_PLATFORM_DEVICE
+#define NV_SUPPORTS_PLATFORM_DEVICE 0
+
 #define NV_GPIOF_DIR_IN    (1 << 0)
 
 NV_STATUS NV_API_CALL nv_gpio_get_pin_state
