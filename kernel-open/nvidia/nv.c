@@ -339,7 +339,7 @@ NvBool nv_detect_sme_enabled(
 )
 {
 #if (defined(MSR_K8_SYSCFG) || defined(MSR_AMD64_SYSCFG)) && defined(NVCPU_X86_64)
-    NvU32 lo_val, hi_val;
+    NvU64 val;
 
     if (!nv_is_sme_supported())
     {
@@ -347,14 +347,14 @@ NvBool nv_detect_sme_enabled(
     }
 
 #if defined(MSR_AMD64_SYSCFG)
-    rdmsr(MSR_AMD64_SYSCFG, lo_val, hi_val);
+    val = rdmsrq(MSR_AMD64_SYSCFG);
 #if defined(MSR_AMD64_SYSCFG_MEM_ENCRYPT)
-    return (lo_val & MSR_AMD64_SYSCFG_MEM_ENCRYPT) ? NV_TRUE : NV_FALSE;
+    return (val & MSR_AMD64_SYSCFG_MEM_ENCRYPT) ? NV_TRUE : NV_FALSE;
 #endif //defined(MSR_AMD64_SYSCFG_MEM_ENCRYPT)
 #elif defined(MSR_K8_SYSCFG)
-    rdmsr(MSR_K8_SYSCFG, lo_val, hi_val);
+    val = rdmsrq(MSR_K8_SYSCFG);
 #if defined(MSR_K8_SYSCFG_MEM_ENCRYPT)
-    return (lo_val & MSR_K8_SYSCFG_MEM_ENCRYPT) ? NV_TRUE : NV_FALSE;
+    return (val & MSR_K8_SYSCFG_MEM_ENCRYPT) ? NV_TRUE : NV_FALSE;
 #endif //defined(MSR_K8_SYSCFG_MEM_ENCRYPT)
 #endif //defined(MSR_AMD64_SYSCFG)
 #else
